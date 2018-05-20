@@ -1,6 +1,6 @@
 ## Context Module
 
-Context module is the top level module of the context layer. This layer only exposed CRUD related functions for example `create_product` or `update_order`. Web layers can only invoke functions in this layer.
+Context module is the top level module of the context layer. This module only contain CRUD related functions for example `create_product` or `update_order`. Web layers can only invoke functions in this module.
 
 Function in the context module usually just does 4 things:
 
@@ -13,7 +13,7 @@ The default context function implementation is in `BlueJet.Context.Default`, mos
 
 ## Policy Module
 
-Policy modules are for authorizations, each context should have its own associated policy module for authorizing each context functions. Policy modules only expose 1 function which is the `authorize` function that usually just do the following 3 things:
+Policy modules contain authorization related functions, each context module should have its own associated policy module for authorizing each context functions. Policy modules only expose 1 function which is the `authorize` function that usually just do the following 3 things:
 
 - Get the role of the user that made the request
 - Turns the request to a map of arguments for services if the user role is allowed
@@ -21,11 +21,11 @@ Policy modules are for authorizations, each context should have its own associat
 
 ## Service Module
 
-Service modules are the top layer module of the domain layer, it contain all domain specific functions.
+Service modules are the top layer module of the domain layer, it contain all domain level functions.
 
 ## Data Module
 
-Data modules usually contain functions 
+Data modules contains functions specifically for a data
 
 ## Proxy Module
 
