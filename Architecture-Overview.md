@@ -49,16 +49,16 @@ Each micro-application can depend on other micro-applications. However they are 
 
 ### Context Module
 
-Context module is the top level module of the context layer. This module only contain CRUD related functions for example `create_product` or `update_order`. Web layers can only invoke functions in this module.
+Context module is the module that exposes the application layer API. This module only contain CRUD related functions for example `create_product` or `update_order`. Web layer can only invoke functions in this module.
 
 Function in the context module usually just does 4 things:
 
 - Use the corresponding policy module to authorize the request
 - Make the appropriate function calls to service module
-- Translate the data returned from service functions
+- Translate(i18n) the data returned from service functions
 - Construct a response using the data
 
-The default context function implementation is in `BlueJet.Context.Default`, most contexts use these default implementations so the actual code for the context module is very minimum.
+The default context function implementation is in `BlueJet.Context.Default`, most contexts just use these default implementations so the actual code for the context module is very minimum.
 
 ### Policy Module
 
@@ -70,15 +70,18 @@ Policy modules contain authorization related functions, each context module shou
 
 ### Service Module
 
-Service modules are the top layer module of the domain layer, it contain all domain level functions.
+Service module is the module that exposes the domain layer API. There are many functions in this module have similar name as the context module however they will be some functions that only exist in domain layer. For example `list_product` function in the context module is actually implemented using `list_product` and `count_product` function in the service module.
 
 ### Data Module
 
-Data modules contains functions specifically for a data
+Data modules defines a type of data and also contains functions specific for that type of data.
 
 ### Proxy Module
 
-Proxy modules are modules that contains functions used for access or modify data of other contexts, or to interact with third party services like S3 or Stripe.
+Proxy module should contain all the functions that invoke API functions of other micro-application, or to interact with external applications for a specific type of data. For example to create a stripe charge for a payment we have a `create_stripe_charge` function on the `BlueJet.Balance.Payment.Proxy` module.
+
+By grouping these functions to its own module we can have a easily see the dependencies to other micro-application or external services.
 
 ### Query Module
 
+Query module should contain all the functions that make query to the database. Ideally, service module should not actually use functions on `Ecto.Query`, instead it would use query module of a specific type of data.
