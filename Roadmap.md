@@ -9,3 +9,4 @@
 
 - Add inventory management
 - Remove hard dependency to postmark and sentry
+- Multiple point account point per customer
