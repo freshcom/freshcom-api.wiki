@@ -10,3 +10,4 @@
 - Add inventory management
 - Remove hard dependency to postmark and sentry
 - Multiple point account point per customer
+- Add get_brand endpoint for public available account information
