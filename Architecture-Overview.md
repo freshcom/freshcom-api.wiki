@@ -16,7 +16,7 @@ Freshcom API uses bounded context separate different concept within the applicat
 
 ![](https://user-images.githubusercontent.com/2549257/45907636-91541a00-bdad-11e8-91f2-d7dbd35b8c10.png)
 
-Each bounded context can depends on other bounded contexts, however this dependency can only happen in the domain layer. Application layer cannot have dependencies to other bounded context, it only depends on the domain layer of the same bounded context. When the domain layer need to depend on another bounded context's domain layer API a behaviour must be defined to explicitly specify the functions it depends on, then the behaviour and the implementation is wire up through config.
+Each bounded context can depends on other bounded contexts, however this dependency can only happen in the domain layer. Application layer cannot have dependencies to other bounded context, it can only depends on the domain layer of the same bounded context. When the domain layer need to depend on another bounded context's domain layer API a behaviour must be defined to explicitly specify the functions it depends on, then the behaviour and the implementation is wire up through config.
 
 Note bounded context is not to be confused with a context module, which is the top level module that expose the API of a bounded context.
 
