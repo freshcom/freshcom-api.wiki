@@ -12,10 +12,8 @@ By leveraging Erlang VM we are standing on top of the shoulder of giants and by 
 
 ## Vision
 
-## Design Philosophy
-
-Freshcom API is designed with the following philosophy in mind:
+## API Design Philosophy
 
 - Intuitive
-- First class documentation
+- Detailed documentation
 - Backward compatibility
