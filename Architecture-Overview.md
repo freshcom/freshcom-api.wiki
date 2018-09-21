@@ -67,17 +67,17 @@ Policy modules contain authorization related functions, each context module shou
 
 ### Service Module
 
-Service module is the module that exposes the domain layer API. There are many functions in this module have similar name as the context module however they will be some functions that only exist in domain layer. For example `list_product` function in the context module is actually implemented using `list_product` and `count_product` function in the service module.
+Service module is the module that exposes the domain layer API. There are many functions in this module have similar name as the context module however they will be some functions that only exist in domain layer. For example `list_product` function in the context module is actually implemented using `list_product` and `count_product` function in the service module. Service module also have default implementation inside `BlueJet.Service`, some service can simply use these default implementation.
 
 ### Data Module
 
-Data modules defines a type of data and also contains functions specific for that type of data.
+Data modules defines a type of data and also contains functions specific for that type of data. Data module should not contain function have side effects. For example no `Repo.update` calls, but `Repo.get` is fine.
 
 ### Proxy Module
 
 Proxy module should contain all the functions that invoke API functions of other micro-application, or to interact with external applications for a specific type of data. For example to create a stripe charge for a payment we have a `create_stripe_charge` function on the `BlueJet.Balance.Payment.Proxy` module.
 
-By grouping these functions to its own module we can have a easily see the dependencies to other micro-application or external services.
+By grouping these functions to its own module we can easily see the dependencies to other micro-application or external services.
 
 ### Query Module
 
