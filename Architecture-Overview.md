@@ -71,7 +71,7 @@ Service module is the module that exposes the domain layer API. There are many f
 
 ### Data Module
 
-Data modules defines a type of data and also contains functions specific for that type of data. Data module should not contain function have side effects. For example no `Repo.update` calls, but `Repo.get` is fine.
+Data modules defines a type of data and also contains functions specific for that type of data. Data module should not contain function have side effects. For example no `Repo.update` should not be used, but `Repo.get` is fine. Side effect functions should go to service module instead.
 
 ### Proxy Module
 
