@@ -16,7 +16,7 @@ Freshcom API uses bounded context separate different concept within the applicat
 
 ![](https://user-images.githubusercontent.com/2549257/45907636-91541a00-bdad-11e8-91f2-d7dbd35b8c10.png)
 
-Each bounded context can depends on other bounded contexts, however this dependency can only happen in the domain layer. Application layer cannot have dependencies to other bounded context, it can only depends on the domain layer of the same bounded context. When the domain layer need to depend on another bounded context's domain layer API a behaviour must be defined to explicitly specify the functions it depends on, then the behaviour and the implementation is wire up through config.
+Each bounded context can depends on other bounded contexts, however this dependency can only happen in the domain layer. Application layer cannot have dependencies to other bounded context, it can only depends on the domain layer of the same bounded context. When the domain layer need to depend on another bounded context's domain layer API a behaviour must be defined to explicitly specify the API functions it depends on, then the behaviour and the implementation is wire up through config.
 
 Note bounded context is not to be confused with a context module, which is the top level module that expose the API of a bounded context.
 
@@ -42,14 +42,6 @@ Each layer of the application exposes its API through a specific module, the fun
 - Web layer API is exposed through HTTP.
 
 Each layer should never call non API functions from another layer.
-
-## Micro-application dependency
-
-Each micro-application can depend on other micro-applications. However they are a few rules to follow:
-
-- No circular dependency
-- Only use domain layer API functions for cross micro-application dependencies
-- Dependency must be explicit by creating an explicit contract. For example if `BlueJet.Catalogue` wants to use domain layer API of `BlueJet.Goods` it must define a `BlueJet.Catalogue.GoodsService` behaviour to specify which API it depends on. It can then use config variable to set a specific implementation for this behaviour by using the actual `Goods.Service` module.
 
 ## Type of modules
 
