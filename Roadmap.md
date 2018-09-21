@@ -17,6 +17,7 @@
 - Add distribution management
 - Cursor based pagination
 - Add timezone for user and account
+- Simple statistics
 
 ## v0.5.0
 
@@ -36,7 +37,9 @@
 ## v0.8.0
 
 - Image automatic resize
+- Advanced statistics and report export
 
-# v0.9.0
+## v0.9.0
 
+- Advanced data import and export, possible db dump?
 - Possible integration with Shippo
