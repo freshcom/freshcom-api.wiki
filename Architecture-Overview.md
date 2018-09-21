@@ -10,11 +10,9 @@ The responsibility of the layers as follows:
 - **Application Layer**: Responsible for authorizing the request and translating (i18n) the result returned from a service module function.
 - **Domain Layer**: Responsible for all domain related logic and keeping all the data consistent.
 
-## Micro-Application
+## Micro-application
 
-Freshcom are built using smaller application we call micro-application, this is the same concept as what is widely known as micro-service, but because we have a special module called service so we want to avoid confusing and instead use the term micro-application. Micro-application do not have web layers, they only consist of the application layer and the domain layer.
-
-The Freshcom API are consist of 10 micro applications:
+Freshcom API consist of smaller application we call micro-application. Micro-application do not have web layers, they only consist of the application layer and the domain layer. Each micro-application have a single context module that exposes the application layer API. The Freshcom API consist of 10 micro applications:
 
 - Identity
 - Goods
@@ -29,10 +27,10 @@ The Freshcom API are consist of 10 micro applications:
 
 ## Layered API Exposure
 
-Each layer of the application exposes its API through a specific module, the functions in these specific modules we call API functions.
+Each layer of the application exposes its API through a specific module, the functions in these specific modules are called API functions.
 
 - Domain layer API is exposed through service modules, for example `BlueJet.Catalogue.Service`
-- Application layer API is exposed through the top level module, for example `Catalogue`
+- Application layer API is exposed through the context module, for example `BlueJet.Catalogue`
 - Web layer API is exposed through HTTP.
 
 Each layer should never call non API functions from another layer.
@@ -43,13 +41,13 @@ Each micro-application can depend on other micro-applications. However they are 
 
 - No circular dependency
 - Only use domain layer API functions for cross micro-application dependencies
-- Dependency must be explicit by creating an explicit contract. For example if `Catalogue` application wants to use domain layer API of `Goods` it must define a `Catalogue.GoodsService` behaviour to specify which API it depends on. It can then use config variable to set a specific implementation for this behaviour by using the actual `Goods.Service` module. This way, during testing we can swap out the implementation using a mock to make more isolated test.
+- Dependency must be explicit by creating an explicit contract. For example if `BlueJet.Catalogue` wants to use domain layer API of `BlueJet.Goods` it must define a `BlueJet.Catalogue.GoodsService` behaviour to specify which API it depends on. It can then use config variable to set a specific implementation for this behaviour by using the actual `Goods.Service` module.
 
 ## Type of modules
 
 ### Context Module
 
-Context module is the module that exposes the application layer API. This module only contain CRUD related functions for example `create_product` or `update_order`. Web layer can only invoke functions in this module.
+Context module is the module that exposes the application layer API. For each micro-application there should only be one context module. This module only contain CRUD related functions for example `create_product` or `update_order`. Web layer can only invoke functions in this module.
 
 Function in the context module usually just does 4 things:
 
@@ -58,15 +56,14 @@ Function in the context module usually just does 4 things:
 - Translate(i18n) the data returned from service functions
 - Construct a response using the data
 
-The default context function implementation is in `BlueJet.Context.Default`, most contexts just use these default implementations so the actual code for the context module is very minimum.
+The default context function implementation is in `BlueJet.Context`, most contexts just use these default implementations so the actual code for the context module is very minimum.
 
 ### Policy Module
 
-Policy modules contain authorization related functions, each context module should have its own associated policy module for authorizing each context functions. Policy modules only expose 1 function which is the `authorize` function that usually just do the following 3 things:
+Policy modules contain authorization related functions, each context module should have its associated policy module for authorizing each context functions. Policy modules only expose 1 function which is the `authorize` function that usually just do the following 3 things:
 
 - Get the role of the user that made the request
-- Turns the request to a map of arguments for services if the user role is allowed
-- Modify the arguments base on the user role
+- Modify the request according to the role
 
 ### Service Module
 
