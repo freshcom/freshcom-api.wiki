@@ -33,6 +33,12 @@ The Freshcom API consist of 10 bounded context:
 - Storefront
 - Data Trading
 
+## Event
+
+Freshcom API uses a event architecture to reduce the coupling between bounded context. When a domain layer API function is called it may emit one or more events. The emission of event will cause the event handler that is subscribed to that event to be executed, by default all of these event listeners are executed synchronously and in most cases if one of them failed the entire transaction is rolled back. Both the event dispatching and the execution of event listeners happens in the same process, no new process is created. These events are purely for architectural reason and not for performance reasons.
+
+A example of event is "identity:account.reset.success". This event is emitted when the domain layer API function of identity `reset_account/2` is called. Once the function called, it would do all the necessary work within the identity context to reset the test account. However in order to reset a test account all products of that account also need to removed and product is part of the catalogue context. In this case, we cannot make our identity context depends on catalogue otherwise we will have a circular dependency because catalogue already depends on identity for retrieving user related information. So instead of making a direct dependencies we have catalogue listening for this event emitted by identity context and act accordingly. This make our dependency much more manageable and also makes adding new context much easier. 
+
 ## Layered API Exposure
 
 Each layer of the application exposes its API through a specific module, the functions in these specific modules are called API functions.
@@ -47,7 +53,7 @@ Each layer should never call non API functions from another layer.
 
 ### Context Module
 
-Context module is the module that exposes the application layer API. For each micro-application there should only be one context module. This module only contain CRUD related functions for example `create_product` or `update_order`. Web layer can only invoke functions in this module.
+Context module is the module that exposes the API of a bounded context. For each bounded context there should only be one context module. This module only contain CRUD related functions for example `create_product` or `update_order`. Web layer can only invoke functions in this module.
 
 Function in the context module usually just does 4 things:
 
@@ -60,7 +66,7 @@ The default context function implementation is in `BlueJet.Context`, most contex
 
 ### Policy Module
 
-Policy modules contain authorization related functions, each context module should have its associated policy module for authorizing each context functions. Policy modules only expose 1 function which is the `authorize` function that usually just do the following 3 things:
+Policy modules contain authorization related functions, each context module should have its associated policy module for authorizing each context functions. Policy modules only expose 1 function which is the `authorize` function that usually just do the following 2 things:
 
 - Get the role of the user that made the request
 - Modify the request according to the role
@@ -75,9 +81,9 @@ Data modules defines a type of data and also contains functions specific for tha
 
 ### Proxy Module
 
-Proxy module should contain all the functions that invoke API functions of other micro-application, or to interact with external applications for a specific type of data. For example to create a stripe charge for a payment we have a `create_stripe_charge` function on the `BlueJet.Balance.Payment.Proxy` module.
+Proxy module should contain all the functions that invoke API functions of other bounded context, or to interact with external applications for a specific type of data. For example to create a stripe charge for a payment we have a `create_stripe_charge` function on the `BlueJet.Balance.Payment.Proxy` module.
 
-By grouping these functions to its own module we can easily see the dependencies to other micro-application or external services.
+By grouping these functions to its own module we can easily see the dependencies to other bounded context or external services.
 
 ### Query Module
 
