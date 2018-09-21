@@ -1,6 +1,6 @@
 On a high level, Freshcom API uses a 3 layer architecture, each layer consist of functions grouped in different type of modules.
 
-![](https://user-images.githubusercontent.com/2549257/40343172-7181e34e-5d43-11e8-950e-db7428eb0c4d.png)
+![](https://user-images.githubusercontent.com/2549257/45907565-433f1680-bdad-11e8-80d0-41b72136719e.png)
 
 Some of these modules are concept from Phoenix Framework, others are specific modules defined in Freshcom to group related functions. The dependency of the layers is always downwards, for example application layer can call API functions in domain layer but can never call functions in the web layer. Also web layer cannot directly call functions in the domain layer.
 
@@ -10,9 +10,17 @@ The responsibility of the layers as follows:
 - **Application Layer**: Responsible for authorizing the request and translating (i18n) the result returned from a service module function.
 - **Domain Layer**: Responsible for all domain related logic and keeping all the data consistent.
 
-## Micro-application
+## Bounded Context
 
-Freshcom API consist of smaller application we call micro-application. Micro-application do not have web layers, they only consist of the application layer and the domain layer. Each micro-application have a single context module that exposes the application layer API. The Freshcom API consist of 10 micro applications:
+Freshcom API uses bounded context separate different concept within the application and make the relationship between those bounded context very explicit. Each bounded context include the application layer and the domain layer. An example of such bounded context is the Goods Context and the File Storage Context as shown below.
+
+![](https://user-images.githubusercontent.com/2549257/45907636-91541a00-bdad-11e8-91f2-d7dbd35b8c10.png)
+
+Each bounded context can depends on other bounded contexts, however this dependency can only happen in the domain layer. Application layer cannot have dependencies to other bounded context, it only depends on the domain layer of the same bounded context. When the domain layer need to depend on another bounded context's domain layer API a behaviour must be defined to explicitly specify the functions it depends on, then the behaviour and the implementation is wire up through config.
+
+Note bounded context is not to be confused with a context module, which is the top level module that expose the API of a bounded context.
+
+The Freshcom API consist of 10 bounded context:
 
 - Identity
 - Goods
