@@ -7,25 +7,30 @@
 
 ## v0.3.0
 
+- Separate Web API and Elixir API to separate repo
+- Draft guide on how to build customized app using just the Elixir API
+
+## v0.4.0
+
 - Add inventory management
 - Remove hard dependency to postmark and sentry
 - Multiple point account per customer
 - Add get_brand endpoint for public available account information
 
-## v0.4.0
+## v0.5.0
 
 - Add distribution management
 - Cursor based pagination
 - Add timezone for user and account
 - Simple statistics
 
-## v0.5.0
+## v0.6.0
 
 - Add request logging
 - Event logging
 - API Versioning system
 
-## v0.6.0
+## v0.7.0
 
 - Add SEO fields (`slug`, `seo_properties`)
 - Scheduled product launch (`available_at`)
