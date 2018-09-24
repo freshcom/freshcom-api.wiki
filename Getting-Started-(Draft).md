@@ -61,4 +61,3 @@ end
 The `put_*` functions used in this example is not part of freshcom and is only here to illustrate one possible way to implement a controller. Please see the documentation of `Freshcom.Request` to see valid keys of a request.
 
 ## Customization
-
