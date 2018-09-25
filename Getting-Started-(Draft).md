@@ -89,7 +89,7 @@ end
 Then adds event listener to the event bus via config.
 
 ```elixir
-config :blue_jet, :event_bus, %{
+config :freshcom, :event_bus, %{
   "identity:user.create.success" => [
     MyApp.EventHandler
   ]
@@ -139,3 +139,27 @@ config :freshcom, :catalogue,
 Now the data returned by the `Freshcom.Catalogue.Service` and `Freshcom.Catalogue` will be your custom module namely `MyApp.Catlaogue.Product` instead of the default `Freshcom.Catalogue.Product`.
 
 #### Overriding service module
+
+Overriding service module is very similar to overriding data module. Just define a new module and use the default implementation and override the functions as needed. Lets you want to change of updating product.
+
+```elixir
+# lib/my_app/app/catalogue/service.ex
+
+defmodule MyApp.Catalogue.Service do
+  use Freshcom, :service
+  use Catalogue.Service.Default
+  
+  def update_product(identifiers, fields, opts) do
+    # do your thing here...
+  end
+end
+```
+
+Then set the appropriate config to let freshcom use your customized module.
+
+```elixir
+config :freshcom, :catalogue,
+  module_override: %{Service: MyApp.Catalogue.Service}
+```
+
+Note that service module functions often contain complex logic, if you are not eventually calling `super` then we recommend you read through the source code of the default implementation to make sure you are not forgetting to implement business logic that other module may depend on for example including related resource and dispatching the appropriate event. If you are just preprocessing some arguments and eventually calling `super` then you do not need to worry about this.
