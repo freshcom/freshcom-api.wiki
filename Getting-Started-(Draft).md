@@ -105,4 +105,4 @@ config :freshcom, :catalogue,
   module_override: %{Product: MyApp.Product.Stockable}
 ```
 
-Now the data returned by the `Freshcom.Catalogue.Service` and `Freshcom.Catalogue` will now be your custom module namely `MyApp.Catlaogue.Product` instead of the default `Freshcom.Catalogue.Product`.
+Now the data returned by the `Freshcom.Catalogue.Service` and `Freshcom.Catalogue` will be your custom module namely `MyApp.Catlaogue.Product` instead of the default `Freshcom.Catalogue.Product`.
