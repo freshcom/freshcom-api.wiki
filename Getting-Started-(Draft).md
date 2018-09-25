@@ -62,16 +62,27 @@ The `put_*` functions used in this example is not part of freshcom and is only h
 
 ## Customization
 
-### Customize data
+There are two ways to customization freshcom.
 
-Data module can be customized by simply defining a new module that points to the same table, and use the default schema and implementation via `use *.Default, :schema` and `use *.Default, :impl`.
+1. Using event handler
+2. Overriding
+
+### Using Event Handler
+
+### Overriding
+
+Most of the module that freshcom provide you a way to override its default functions in order to customize the business logic.
+
+Data module can be customized by simply defining a new module that points to the same table, and use the default schema and implementation via `use *.Default, :schema` and `use *.Default, :impl`. Lets you want to add a `:supplier_name` to your product and wants to make this field required. You will first have to create your migration using ecto, then create a new module.
 
 ```elixir
-defmodule MyApp.Goods.Stockable do
+# lib/my_app/app/catalogue/product.ex
+
+defmodule MyApp.Catalogue.Product do
   use Freshcom.Data  
-  alias Freshcom.Goods.Stockable.Default
+  alias Freshcom.Catalogue.Product.Default
   
-  schema "stockables" do
+  schema "products" do
     use Default, :schema
     
     field :supplier_name, :string
@@ -86,3 +97,12 @@ defmodule MyApp.Goods.Stockable do
   end
 end
 ```
+
+Then set the appropriate config to let freshcom use your customized module.
+
+```elixir
+config :freshcom, :catalogue,
+  module_override: %{Product: MyApp.Product.Stockable}
+```
+
+Now the data returned by the `Freshcom.Catalogue.Service` and `Freshcom.Catalogue` will now be your custom module namely `MyApp.Catlaogue.Product` instead of the default `Freshcom.Catalogue.Product`.
