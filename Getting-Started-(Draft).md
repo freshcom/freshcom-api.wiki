@@ -147,7 +147,7 @@ Overriding service module is very similar to overriding data module. Just define
 
 defmodule MyApp.Catalogue.Service do
   use Freshcom, :service
-  use Catalogue.Service.Default
+  use Freshcom.Catalogue.Service.Default
   
   def update_product(identifiers, fields, opts) do
     # do your thing here...
