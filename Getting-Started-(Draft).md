@@ -69,9 +69,38 @@ There are two ways to customization freshcom.
 
 ### Using Event Handler
 
+Freshcom dispatches event at specific point of its lifecycle. For example when a user is created a `identity:user.create.success` event is emitted. You can create a event handler to handle this event in order to customize your business logic. To create a event handler simply create a module that implements the `Freshcom.EventHandler` behaviour.
+
+```elixir
+defmodule MyApp.EventHandler do
+  @behaviour Freshcom.EventHandler
+  
+  def handle_event("identity:user.create.success", %{user: user}) do
+    # do you thing...
+    
+    # event handler must return a tagged tuple of either `{:ok, any}`, or `{:error, reason_map}`
+    # where `reason_map` may be a `Ecto.Changeset` or any map that have a the `:errors` key.
+    # i.e `%{errors: [name: {"bad name", key: "any key value pair}]}` is also valid.
+    {:ok, nil}
+  end
+end
+```
+
+Then adds event listener to the event bus via config.
+
+```
+config :blue_jet, :event_bus, %{
+  "identity:user.create.success" => [
+    MyApp.EventHandler
+  ]
+}
+```
+
+Event handler are called synchronously and they are executed inside a database transaction so that if your event handling code crashes or returned `{:error, _}` then everything is rolled back. In the above example if the event handler failed then whatever database action you did in that specific event handler and any other event handler handling the same event plus the creation of user will all be rolled back. If you want to execute the event handling asynchronously it is up to you to implement it, and if you did that make sure you always return `{:ok, _}` from the event handler.
+
 ### Overriding
 
-Most of the module that freshcom provide you a way to override its default functions in order to customize the business logic.
+Most of the module in freshcom provide you a way to override its default functions in order to customize the business logic.
 
 Data module can be customized by simply defining a new module that points to the same table, use the default schema and implementation and override the default functions as needed. Lets you want to add a `:supplier_name` to your product and wants to make this field required. You will first have to create your migration using ecto, then create a new module.
 
