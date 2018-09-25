@@ -4,7 +4,7 @@ Note: Features mentioned in this page is not yet implemented and only serve as r
 
 Add the following dependency to to your `mix.exs`
 
-```
+```elixir
 {:freshcom, "~> 0.2"}
 ```
 
