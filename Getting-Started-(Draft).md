@@ -61,3 +61,28 @@ end
 The `put_*` functions used in this example is not part of freshcom and is only here to illustrate one possible way to implement a controller. Please see the documentation of `Freshcom.Request` to see valid keys of a request.
 
 ## Customization
+
+### Customize data
+
+Data module can be customized by simply defining a new module that points to the same table, and use the default schema and implementation via `use *.Default, :schema` and `use *.Default, :impl`.
+
+```elixir
+defmodule MyApp.Goods.Stockable do
+  use Freshcom.Data  
+  alias Freshcom.Goods.Stockable.Default
+  
+  schema "stockables" do
+    use Default, :schema
+    
+    field :supplier_name, :string
+  end
+  
+  use Default, :impl
+  
+  def validate(changeset) do
+    changeset
+    |> validate_required([:supplier_name])
+    |> super()
+  end
+end
+```
