@@ -102,7 +102,9 @@ Event handler are called synchronously and they are executed inside a database t
 
 Most of the module in freshcom provide you a way to override its default functions in order to customize the business logic.
 
-Data module can be customized by simply defining a new module that points to the same table, use the default schema and implementation and override the default functions as needed. Lets you want to add a `:supplier_name` to your product and wants to make this field required. You will first have to create your migration using ecto, then create a new module.
+#### Overriding data module
+
+Data module can be customized by defining a new module that points to the same table, use the default schema and implementation and override the default functions as needed. Lets you want to add a `:supplier_name` to your product and wants to make this field required. You will first have to create your migration using ecto, then create a new module.
 
 ```elixir
 # lib/my_app/app/catalogue/product.ex
@@ -135,3 +137,5 @@ config :freshcom, :catalogue,
 ```
 
 Now the data returned by the `Freshcom.Catalogue.Service` and `Freshcom.Catalogue` will be your custom module namely `MyApp.Catlaogue.Product` instead of the default `Freshcom.Catalogue.Product`.
+
+#### Overriding service module
