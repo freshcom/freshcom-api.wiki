@@ -88,7 +88,7 @@ end
 
 Then adds event listener to the event bus via config.
 
-```
+```elixir
 config :blue_jet, :event_bus, %{
   "identity:user.create.success" => [
     MyApp.EventHandler
