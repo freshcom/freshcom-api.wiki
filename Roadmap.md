@@ -5,10 +5,10 @@
 - Rework fulfillment
 - Finish Web API documentation
 - Separate Web API and Elixir API to separate repo
+- Draft guide on how to build customized app using just the Elixir API
 
 ## v0.3.0
 
-- Draft guide on how to build customized app using just the Elixir API
 
 ## v0.4.0
 
