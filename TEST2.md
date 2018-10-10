@@ -62,6 +62,8 @@ The `put_*` functions used in this example is not part of freshcom and is only h
 
 ## Customization
 
+Freshcom under the hood uses event sourcing and relies heavily on [commanded](https://github.com/commanded/commanded). If you want to customize the state changing behaviour of freshcom, you will need some basic understanding of event sourcing.
+
 There are two ways to customization freshcom.
 
 1. Using event handler
@@ -69,34 +71,9 @@ There are two ways to customization freshcom.
 
 ### Using Event Handler
 
-Freshcom dispatches event at specific point of its lifecycle. For example when a user is created a `identity:user.create.success` event is emitted. You can create a event handler to handle this event in order to customize your business logic. To create a event handler simply create a module that implements the `Freshcom.EventHandler` behaviour.
+Freshcom under the hood uses event sourcing and relies heavily on [commanded](https://github.com/commanded/commanded). The nature of event sourcing means that many event are emitted during the lifecycle of a request. One simple way to customize the behaviour of freshcom is to simply implement a [event handler]() or [process manager]() with your custom logic.
 
-```elixir
-defmodule MyApp.EventHandler do
-  @behaviour Freshcom.EventHandler
-  
-  def handle_event("identity:user.create.success", %{user: user}) do
-    # do you thing...
-    
-    # event handler must return a tagged tuple of either `{:ok, any}`, or `{:error, reason_map}`
-    # where `reason_map` may be a `Ecto.Changeset` or any map that have a the `:errors` key.
-    # i.e `%{errors: [name: {"bad name", key: "any key value pair}]}` is also valid.
-    {:ok, nil}
-  end
-end
-```
-
-Then adds event listener to the event bus via config.
-
-```elixir
-config :freshcom, :event_bus, %{
-  "identity:user.create.success" => [
-    MyApp.EventHandler
-  ]
-}
-```
-
-Event handler are called synchronously and they are executed inside a database transaction so that if your event handling code crashes or returned `{:error, _}` then everything is rolled back. In the above example if the event handler failed then whatever database action you did in that specific event handler and any other event handler handling the same event plus the creation of user will all be rolled back. If you want to execute the event handling asynchronously it is up to you to implement it, and if you did that make sure you always return `{:ok, _}` from the event handler.
+A full list of events and commands available can be found [here]().
 
 ### Overriding
 
