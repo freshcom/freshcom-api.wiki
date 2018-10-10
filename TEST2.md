@@ -62,7 +62,7 @@ The `put_*` functions used in this example is not part of freshcom and is only h
 
 ## Customization
 
-To customize freshcom, you will need some basic understanding of how freshocm is structured. Internally freshcom is built using many smaller applications.
+To customize freshcom, you will need some basic understanding of how freshocm is structured. Internally freshcom is built using many smaller applications. Most of these applications follows CQRS/ES pattern, 
 
 There are two ways to customization freshcom.
 
