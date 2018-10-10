@@ -24,7 +24,7 @@ Once freshcom is installed you can start iex to play around with the modules tha
 
 ```elixir
 iex> alias Freshcom.Identity
-iex> Identity.Service.create_user(%{account_name: "Starship Inc.", username: "roy", name: "Roy Bao", password: "test1234"})
+iex> Identity.Service.register_user(%{account_name: "Starship Inc.", username: "roy", name: "Roy Bao", password: "test1234"})
 ```
 
 ## Building a web layer
@@ -32,9 +32,9 @@ iex> Identity.Service.create_user(%{account_name: "Starship Inc.", username: "ro
 Freshcom does not come with web layer, if you want to use a default web layer or want to see an example of how to implement the web layer please see [freshcom_web](). Using Phoenix Framework you can easily implement a controller and build your own customized web layer, below is an example of a phoenix controller you can implement using freshcom.
 
 ```elixir
-defmodule MyAppWeb.StockableController do
+defmodule MyAppWeb.ProductController do
   use MyAppWeb, :controller
-  alias Freshcom.Goods
+  alias Freshcom.Catalogue
 
   action_fallback MyAppWeb.FallbackController
 
@@ -47,7 +47,7 @@ defmodule MyAppWeb.StockableController do
      |> put_pagination(conn)
      |> put_include(conn)
      |> put_locale(conn)
-     |> Goods.list_stockable()
+     |> Catalogue.list_product()
 
     case result do
       {:ok, response} ->
@@ -62,7 +62,7 @@ The `put_*` functions used in this example is not part of freshcom and is only h
 
 ## Customization
 
-Freshcom under the hood uses event sourcing and relies heavily on [commanded](https://github.com/commanded/commanded). If you want to customize the state changing behaviour of freshcom, you will need some basic understanding of event sourcing.
+Freshcom follows CQRS/ES pattern and relies heavily on [commanded](https://github.com/commanded/commanded). If you want to customize the behaviour of freshcom, you will need some basic understanding of CQRS/ES and commanded.
 
 There are two ways to customization freshcom.
 
@@ -84,25 +84,19 @@ Most of the module in freshcom provide you a way to override its default functio
 Data module can be customized by defining a new module that points to the same table, use the default schema and implementation and override the default functions as needed. Lets you want to add a `:supplier_name` to your product and wants to make this field required. You will first have to create your migration using ecto, then create a new module.
 
 ```elixir
-# lib/my_app/app/catalogue/product.ex
+# lib/my_app/app/commands/add_product.ex
 
-defmodule MyApp.Catalogue.Product do
+defmodule MyApp.Catalogue.AddProduct do
   use Freshcom.Data  
-  alias Freshcom.Catalogue.Product.Default
+  alias FCCatalogue.AddProduct.Default
   
-  schema "products" do
-    use Default, :schema
+  typedstruct do
+    use Default, :struct_fields
     
-    field :supplier_name, :string
+    field :supplier_name, String.t()
   end
   
-  use Default, :impl
-  
-  def validate(changeset) do
-    changeset
-    |> validate_required([:supplier_name])
-    |> super()
-  end
+  use Default, :validations
 end
 ```
 
