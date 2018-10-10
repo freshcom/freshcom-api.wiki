@@ -24,7 +24,7 @@ Once freshcom is installed you can start iex to play around with the modules tha
 
 ```elixir
 iex> alias Freshcom.Identity
-iex> Identity.Service.register_user(%{account_name: "Starship Inc.", username: "roy", name: "Roy Bao", password: "test1234"})
+iex> Identity.register_user(%{account_name: "Starship Inc.", username: "roy", name: "Roy Bao", password: "test1234"})
 ```
 
 ## Building a web layer
@@ -62,7 +62,7 @@ The `put_*` functions used in this example is not part of freshcom and is only h
 
 ## Customization
 
-Freshcom follows CQRS/ES pattern and relies heavily on [commanded](https://github.com/commanded/commanded). If you want to customize the behaviour of freshcom, you will need some basic understanding of CQRS/ES and commanded.
+To customize freshcom, you will need some basic understanding of how freshocm is structured. Internally freshcom is built using many smaller applications.
 
 There are two ways to customization freshcom.
 
